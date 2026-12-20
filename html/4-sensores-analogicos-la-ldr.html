@@ -86,17 +86,17 @@ void setup() {
 void loop() {
   int pot = analogRead(POT);
   int luz = analogRead(LDR);
-  analogRead(SENSOR_T);    // lectura de descarte: la buena es la siguiente
+  analogRead(SENSOR_T);    // esta primera lectura no se usa: sale mezclada con la del sensor anterior
   delay(10);
   float voltios = analogRead(SENSOR_T) * 5.0 / 1023;
   float grados = (voltios - 0.5) * 100;    // fórmula del sensor de temperatura de Tinkercad
-  Serial.print(&quot;Pot: &quot;);
+  Serial.print("Pot: ");
   Serial.print(pot);
-  Serial.print(&quot;   Luz: &quot;);
+  Serial.print("   Luz: ");
   Serial.print(luz);
-  Serial.print(&quot;   Temperatura: &quot;);
+  Serial.print("   Temperatura: ");
   Serial.print(grados, 1);
-  Serial.println(&quot; C&quot;);
+  Serial.println(" C");
   delay(500);
 }</code></pre><figure class="fig-media"><a href="../content/resources/tc_sv_sensores_simula.svg" target="_blank" rel="noopener" title="Ampliar imagen"><img src="../content/resources/tc_sv_sensores_simula.svg" alt="Simulación en Tinkercad: la LDR muestra una barra para cambiar la luz, el potenciómetro se gira con el ratón y el monitor serie muestra las tres lecturas."/></a><figcaption>Con la simulación en marcha, cada sensor se controla con el ratón. <a href="../content/resources/tc_sv_sensores_simula.svg" target="_blank" rel="noopener">Ampliar (nueva pestaña)</a>.</figcaption></figure><div class="idea"><b>Si el potenciómetro va al revés.</b> En el shield, la lectura del potenciómetro sube al girarlo en el sentido de las agujas del reloj. Si en tu Shield virtual baja, intercambia los cables de j12 y j14.</div><h2>Decidir con un umbral</h2><p>Un <b>umbral</b> es un valor límite: si la lectura queda por debajo, se hace una cosa; si queda por encima, otra. Primero, un ejemplo con el potenciómetro:</p><p class="cod-tit">Ejemplo: si el potenciómetro pasa de la mitad, se enciende el LED azul</p><pre class="codigo"><code>// Si el potenciómetro pasa de la mitad, se enciende el LED azul
 const int POT = A0;
